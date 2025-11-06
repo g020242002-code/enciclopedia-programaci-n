@@ -1,0 +1,3002 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enciclopedia de Lenguajes de Programación</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --primary-dark: #2980b9;
+            --secondary-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --success-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --quiz-color: #9b59b6;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Portada de bienvenida */
+        #welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        #stars-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+            max-width: 800px;
+        }
+
+        .welcome-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 0.9; }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        #btn-start {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 0 20px rgba(52, 152, 219, 0.5);
+            animation: pulse 2s infinite;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(52, 152, 219, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(52, 152, 219, 0);
+            }
+        }
+
+        #btn-start:hover {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            transform: scale(1.05);
+        }
+
+        #btn-start:active {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            transform: scale(0.98);
+        }
+
+        #btn-start::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+
+        #btn-start:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(20, 20);
+                opacity: 0;
+            }
+        }
+
+        /* Fondo animado elegante */
+        #elegant-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.3), rgba(216, 191, 216, 0.3));
+            filter: blur(40px);
+            animation: float-shape 15s infinite ease-in-out;
+        }
+
+        @keyframes float-shape {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(10px, 15px) rotate(5deg);
+            }
+            50% {
+                transform: translate(20px, 5px) rotate(0deg);
+            }
+            75% {
+                transform: translate(5px, 20px) rotate(-5deg);
+            }
+        }
+
+        .floating-shape:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 5%;
+            animation-duration: 20s;
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.4), rgba(221, 160, 221, 0.4));
+        }
+
+        .floating-shape:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            top: 60%;
+            right: 10%;
+            animation-duration: 25s;
+            animation-delay: 2s;
+            background: linear-gradient(135deg, rgba(230, 230, 250, 0.3), rgba(255, 192, 203, 0.3));
+        }
+
+        .floating-shape:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            bottom: 20%;
+            left: 15%;
+            animation-duration: 18s;
+            animation-delay: 1s;
+            background: linear-gradient(135deg, rgba(255, 218, 185, 0.3), rgba(255, 182, 193, 0.3));
+        }
+
+        .floating-shape:nth-child(4) {
+            width: 350px;
+            height: 350px;
+            top: 30%;
+            right: 20%;
+            animation-duration: 22s;
+            animation-delay: 3s;
+            background: linear-gradient(135deg, rgba(216, 191, 216, 0.3), rgba(221, 160, 221, 0.3));
+        }
+
+        /* HEADER MEJORADO - Título corregido */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 10;
+            gap: 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            overflow: hidden;
+            animation: logo-float 3s ease-in-out infinite;
+            background: white;
+            border-radius: 8px;
+        }
+
+        @keyframes logo-float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* LOGOS CON TAMAÑOS AJUSTADOS */
+        .logo-left {
+            width: 120px;
+            height: 80px;
+        }
+
+        .logo-left img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .logo-right {
+            width: 80px;
+            height: 80px;
+        }
+
+        .logo-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .title-container {
+            flex-grow: 1;
+            text-align: center;
+            min-width: 0;
+        }
+
+        /* TÍTULO CORREGIDO - Sin animación de escritura */
+        .main-title {
+            font-family: 'Fredoka One', cursive;
+            font-weight: 400;
+            font-size: 2.2rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            color: white;
+            animation: float 3s ease-in-out infinite;
+            display: block;
+            width: 100%;
+        }
+
+        /* Resto del CSS se mantiene igual... */
+        .search-container {
+            padding: 1.5rem 2rem;
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 1rem 3rem 1rem 1.5rem;
+            border: 2px solid var(--light-color);
+            border-radius: 50px;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-color);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        main {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 80px;
+        }
+
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .languages-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            header {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .logo-left {
+                width: 100px;
+                height: 60px;
+            }
+            
+            .logo-right {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .main-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .languages-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-title {
+                font-size: 2rem;
+            }
+            
+            .welcome-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            #btn-start {
+                font-size: 1.2rem;
+                padding: 0.8rem 2rem;
+            }
+            
+            header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            .logo-left {
+                width: 90px;
+                height: 50px;
+            }
+            
+            .logo-right {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .main-title {
+                font-size: 1.5rem;
+                white-space: normal;
+            }
+        }
+
+        /* Efectos mejorados para las tarjetas */
+        .language-card {
+            position: relative;
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border: 2px solid transparent;
+            overflow: visible;
+            min-height: 180px;
+            justify-content: center;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .language-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        .language-card:hover::before {
+            opacity: 0.7;
+        }
+
+        .language-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .language-card.flipping {
+            animation: flip 0.5s ease-in-out forwards;
+        }
+
+        @keyframes flip {
+            0% {
+                transform: rotateY(0);
+            }
+            50% {
+                transform: rotateY(90deg);
+            }
+            100% {
+                transform: rotateY(0);
+            }
+        }
+
+        /* TOOLTIP MEJORADO - Aparece sobre cada tarjeta */
+        .card-tooltip {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--dark-color);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            white-space: nowrap;
+            z-index: 100;
+        }
+
+        .card-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 6px;
+            border-style: solid;
+            border-color: var(--dark-color) transparent transparent transparent;
+        }
+
+        .language-card:hover .card-tooltip {
+            opacity: 1;
+        }
+
+        /* Resto del CSS original... */
+        #water-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .language-card.active {
+            border-color: var(--primary-color);
+            background-color: #f0f7ff;
+        }
+
+        .language-card .image-container {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--light-color), #dde4e6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            border: 2px solid #bdc3c7;
+            transition: var(--transition);
+        }
+
+        .language-card:hover .image-container {
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, #e1f0ff, #d4e6f1);
+        }
+
+        .language-card .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .language-card h3 {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .add-notes-card {
+            background-color: var(--light-color);
+            border: 2px dashed var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .add-notes-card:hover {
+            background-color: #e1f0ff;
+        }
+
+        nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 1rem 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            color: var(--dark-color);
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .nav-btn i {
+            font-size: 1.2rem;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--light-color);
+            color: var(--primary-color);
+        }
+
+        .quiz-btn {
+            color: var(--quiz-color);
+        }
+
+        .quiz-btn:hover {
+            background-color: #f3e8ff;
+            color: var(--quiz-color);
+        }
+
+        .nav-btn.active {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: scale(0.9);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--light-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .modal-header h2 {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .close-btn:hover {
+            color: #ffeb3b;
+            transform: scale(1.1);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .language-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .language-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: var(--light-color);
+            border-radius: 8px;
+        }
+
+        .language-header .image-container {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--light-color), #dde4e6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #bdc3c7;
+            overflow: hidden;
+        }
+
+        .language-header .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .info-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .info-section h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-section h3 i {
+            font-size: 1.2rem;
+        }
+
+        .features-list {
+            list-style-type: none;
+            padding-left: 1rem;
+        }
+
+        .features-list li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .features-list li::before {
+            content: "•";
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .code-block {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            position: relative;
+            white-space: pre-wrap;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .copy-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .notes-section {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--light-color);
+        }
+
+        .notes-section h3 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .edit-notes-btn {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-decoration: underline;
+        }
+
+        .notes-textarea {
+            width: 100%;
+            height: 120px;
+            padding: 0.8rem;
+            border: 1px solid var(--light-color);
+            border-radius: 8px;
+            font-family: inherit;
+            resize: vertical;
+            margin-bottom: 1rem;
+        }
+
+        .notes-actions {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #d5dbdb;
+        }
+
+        .btn-quiz {
+            background-color: var(--quiz-color);
+            color: white;
+        }
+
+        .btn-quiz:hover {
+            background-color: #8e44ad;
+        }
+
+        .settings-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .settings-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .settings-option:hover {
+            background-color: var(--light-color);
+        }
+
+        .settings-option input {
+            margin-right: 0.5rem;
+        }
+
+        .quiz-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 0 0.5rem;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-header h2 {
+            color: var(--quiz-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .quiz-language {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .quiz-language .image-container {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #bdc3c7;
+        }
+
+        .quiz-language .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .quiz-question {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .quiz-question h3 {
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .quiz-option {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary-color);
+            background-color: #f0f7ff;
+        }
+
+        .quiz-option.correct {
+            border-color: var(--success-color);
+            background-color: #e8f8ef;
+        }
+
+        .quiz-option.incorrect {
+            border-color: var(--danger-color);
+            background-color: #fdedec;
+        }
+
+        .quiz-option.selected {
+            border-color: var(--quiz-color);
+            background-color: #f3e8ff;
+        }
+
+        .quiz-feedback {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .quiz-feedback.correct {
+            background-color: #e8f8ef;
+            border: 1px solid var(--success-color);
+            color: var(--success-color);
+            display: block;
+        }
+
+        .quiz-feedback.incorrect {
+            background-color: #fdedec;
+            border: 1px solid var(--danger-color);
+            color: var(--danger-color);
+            display: block;
+        }
+
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 2rem;
+            color: var(--dark-color);
+            font-style: italic;
+        }
+
+        .search-status {
+            text-align: center;
+            padding: 1rem;
+            color: var(--dark-color);
+            font-style: italic;
+        }
+
+        /* Nuevos estilos para las animaciones de caritas */
+        .face-animation {
+            font-size: 3rem;
+            text-align: center;
+            margin: 1rem 0;
+            animation: bounce 0.5s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        /* Botón de salir del quiz */
+        .exit-quiz-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: white;
+            cursor: pointer;
+            z-index: 10;
+            padding: 5px;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .exit-quiz-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Estilos para el input de nombre en el quiz */
+        .user-name-input {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 2px solid var(--light-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .user-name-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .personalized-feedback {
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            border-radius: 8px;
+        }
+
+        .personalized-feedback.correct {
+            background-color: #e8f8ef;
+            color: var(--success-color);
+        }
+
+        .personalized-feedback.incorrect {
+            background-color: #fdedec;
+            color: var(--danger-color);
+        }
+
+        /* Estilos para el chatbot */
+        #chatbot-container {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        #chatbot-button {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            z-index: 1001;
+        }
+
+        #chatbot-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        #chatbot-button i {
+            font-size: 24px;
+            color: white;
+        }
+
+        #chatbot-window {
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            opacity: 0;
+            transform: translateY(20px) scale(0.9);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        #chatbot-window.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: all;
+        }
+
+        #chatbot-header {
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #chatbot-header h3 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        #minimize-chatbot {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        #minimize-chatbot:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        #chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            display: flex;
+            margin-bottom: 10px;
+        }
+
+        .user-message {
+            justify-content: flex-end;
+        }
+
+        .bot-message {
+            justify-content: flex-start;
+        }
+
+        .message-content {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .user-message .message-content {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .bot-message .message-content {
+            background: #f0f2f5;
+            color: var(--dark-color);
+            border-bottom-left-radius: 5px;
+        }
+
+        #chatbot-input-container {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+
+        #chatbot-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        #chatbot-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        #chatbot-send {
+            background: var(--primary-color);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        #chatbot-send:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        /* Indicador de escritura */
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 10px 15px;
+            background: #f0f2f5;
+            border-radius: 18px;
+            border-bottom-left-radius: 5px;
+            width: fit-content;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #999;
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            #chatbot-window {
+                width: calc(100vw - 40px);
+                right: 20px;
+            }
+            
+            #chatbot-container {
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Portada de bienvenida -->
+    <div id="welcome-screen">
+        <canvas id="stars-canvas"></canvas>
+        <div class="welcome-content">
+            <h1 class="welcome-title">¡Bienvenid@ a tu Enciclopedia de Lenguajes de Programación!</h1>
+            <p class="welcome-subtitle">Adéntrate en este mundo maravilloso de la tecnología</p>
+            <button id="btn-start">COMENZAR</button>
+        </div>
+    </div>
+    
+    <!-- Fondo elegante animado -->
+    <div id="elegant-bg">
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+    </div>
+    
+    <canvas id="water-canvas"></canvas>
+    
+    <!-- HEADER MEJORADO -->
+    <header>
+        <div class="logo-container">
+           <div class="logo logo-left">
+                <img src="./Logo_COBAEJ-copia.png" alt="Logo COBAEJ">
+            </div>
+            <div class="logo logo-left">
+                <img src="./Logo_lobo.jpg" alt="Logo Lobo">
+            </div>
+        </div>
+        <div class="title-container">
+            <h1 class="main-title">Enciclopedia de Lenguajes de Programación</h1>
+        </div>
+        <div class="logo-container">
+            <div class="logo logo-right">
+                <img src="./Logo_equipo_AURA.png" alt="Logo AURA">
+            </div>
+        </div>
+    </header>
+    
+    <div class="search-container">
+        <div class="search-wrapper">
+            <input type="text" class="search-bar" placeholder="Buscar Lenguaje...">
+            <button class="search-btn" id="search-button">
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+        <div class="search-status" id="search-status"></div>
+    </div>
+    
+    <main>
+        <div class="languages-grid" id="languages-grid">
+            <!-- Las tarjetas de lenguajes se generarán dinámicamente aquí -->
+        </div>
+    </main>
+    
+    <nav>
+        <button class="nav-btn quiz-btn" id="quiz-btn">
+            <i class="fas fa-brain"></i>
+            <span>Quiz</span>
+        </button>
+        <button class="nav-btn" id="settings-btn">
+            <i class="fas fa-cog"></i>
+            <span>Configuración</span>
+        </button>
+    </nav>
+    
+    <!-- Modal para información del lenguaje -->
+    <div class="modal" id="language-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title"><i class="fas fa-code"></i>Nombre del Lenguaje</h2>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="language-info" id="language-info">
+                    <!-- La información del lenguaje se cargará aquí -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal para configuración -->
+    <div class="modal" id="settings-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-cog"></i>Configuración</h2>
+                <button class="close-btn" id="close-settings">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-options">
+                    <h3>Vista predeterminada al abrir un lenguaje:</h3>
+                    <div class="settings-option">
+                        <input type="radio" id="view-concept" name="default-view" value="concepto">
+                        <label for="view-concept">Conceptos</label>
+                    </div>
+                    <div class="settings-option">
+                        <input type="radio" id="view-features" name="default-view" value="caracteristicas">
+                        <label for="view-features">Características</label>
+                    </div>
+                    <div class="settings-option">
+                        <input type="radio" id="view-example" name="default-view" value="ejemplo">
+                        <label for="view-example">Ejemplos</label>
+                    </div>
+                    <div class="settings-option">
+                        <input type="radio" id="view-complete" name="default-view" value="completa">
+                        <label for="view-complete">Información Completa</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal para agregar notas -->
+    <div class="modal" id="notes-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="notes-title"><i class="fas fa-sticky-note"></i>Agregar Notas</h2>
+                <button class="close-btn" id="close-notes">&times;</button>
+            </div>
+            <div class="modal-body">
+                <textarea class="notes-textarea" id="notes-textarea" placeholder="Escribe tus notas aquí..."></textarea>
+                <div class="notes-actions">
+                    <button class="btn btn-secondary" id="cancel-notes">Cancelar</button>
+                    <button class="btn btn-primary" id="save-notes">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Quiz -->
+    <div class="modal" id="quiz-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-brain"></i>Quiz de Lenguajes</h2>
+                <button class="close-btn" id="close-quiz">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="quiz-container" id="quiz-container">
+                    <!-- El contenido del quiz se cargará aquí -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot de IA para Lenguajes de Programación -->
+    <div id="chatbot-container">
+        <div id="chatbot-button">
+            <i class="fas fa-robot"></i>
+        </div>
+        <div id="chatbot-window">
+            <div id="chatbot-header">
+                <h3>Asistente de Programación</h3>
+                <button id="minimize-chatbot">
+                    <i class="fas fa-minus"></i>
+                </button>
+            </div>
+            <div id="chatbot-messages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        Hola, soy tu asistente especializado en lenguajes de programación. 
+                        Puedo ayudarte con información sobre Swift, Ruby, Python, Java, JavaScript, 
+                        PHP, HTML, CSS, C, C++ y C#. ¿En qué te puedo ayudar?
+                    </div>
+                </div>
+            </div>
+            <div id="chatbot-input-container">
+                <input type="text" id="chatbot-input" placeholder="Escribe tu pregunta...">
+                <button id="chatbot-send">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // El JavaScript completo del archivo anterior se mantiene aquí
+        // Solo he corregido el CSS del título
+        
+        // Datos actualizados con la información proporcionada
+        const LANGS = {
+            'swift': {
+                key: 'swift',
+                name: 'Swift',
+                image: 'https://cdn-icons-png.flaticon.com/512/919/919833.png',
+                concept: 'Swift es un lenguaje de programación creado por Apple. Se utiliza principalmente para desarrollar aplicaciones para iPhone, iPad, Mac, Apple Watch and Apple TV. Es moderno, rápido y fácil de leer.',
+                features: [
+                    'Sintaxis clara y fácil de aprender.',
+                    'Muy seguro: evita errores comunes de programación.',
+                    'Compatible con Objective-C (lenguaje anterior de Apple).',
+                    'Rápido y eficiente gracias a su compilador optimizado.',
+                    'Desarrollado especialmente para el ecosistema Apple.'
+                ],
+                example: 'print("Hola, mundo!")   // Muestra un mensaje en pantalla\n\nvar nombre = "Andy"\nprint("Hola \\(nombre)")  // Interpolación de cadenas\n\nfor i in 1...5 {\n    print(i)             // Imprime los números del 1 al 5\n}',
+                quiz: [
+                    {
+                        question: '¿Para qué tipo de dispositivos se usa principalmente el lenguaje Swift?',
+                        options: [
+                            { text: 'Android', correct: false },
+                            { text: 'Windows', correct: false },
+                            { text: 'Dispositivos de Apple (iPhone, iPad, Mac)', correct: true },
+                            { text: 'Consolas de videojuegos', correct: false }
+                        ]
+                    }
+                ]
+            },
+            'ruby': {
+                key: 'ruby',
+                name: 'Ruby',
+                image: 'https://cdn-icons-png.flaticon.com/512/919/919842.png',
+                concept: 'Ruby es un lenguaje de programación interpretado y orientado a objetos, conocido por su simplicidad y elegancia. Se usa mucho en desarrollo web, sobre todo con el framework Ruby on Rails.',
+                features: [
+                    'Muy fácil de leer y escribir (parece inglés).',
+                    'Lenguaje interpretado (no necesita compilar).',
+                    'Todo en Ruby es un objeto.',
+                    'Amplia comunidad y muchas bibliotecas (gems).',
+                    'Ideal para desarrollo web rápido.'
+                ],
+                example: 'puts "Hola mundo"   # Imprime en pantalla\n\nnombre = "Andrea"\nputs "Hola #{nombre}"  // Interpolación de texto\n\n5.times do |i|\n    puts i              // Imprime del 0 al 4\nend',
+                quiz: [
+                    {
+                        question: '¿En qué área se utiliza principalmente Ruby?',
+                        options: [
+                            { text: 'Diseño gráfico', correct: false },
+                            { text: 'Desarrollo web (Ruby on Rails)', correct: true },
+                            { text: 'Juegos 3D', correct: false },
+                            { text: 'Aplicaciones móviles nativas', correct: false }
+                        ]
+                    }
+                ]
+            },
+            'python': {
+                key: 'python',
+                name: 'Python',
+                image: 'https://cdn-icons-png.flaticon.com/512/919/919852.png',
+                concept: 'Python es un lenguaje muy popular y versátil. Se usa en desarrollo web, inteligencia artificial, análisis de datos, automatización y más. Es conocido por su sintaxis clara y su facilidad para aprenderlo.',
+                features: [
+                    'Fácil de leer y escribir (ideal para principiantes).',
+                    'Multiplataforma (funciona en Windows, Mac y Linux).',
+                    'Tiene miles de librerías (para IA, ciencia, web, etc.).',
+                    'Soporta programación orientada a objetos.',
+                    'Usado por empresas como Google, Netflix y NASA.'
+                ],
+                example: 'print("Hola, mundo")\n\nnombre = "Keyla"\nprint(f"Hola {nombre}")  // f-string\n\nfor i in range(1, 6):\n    print(i)\n\n\n// Otro ejemplo (condicional):\n\nedad = 18\nif edad >= 18:\n    print("Eres mayor de edad")\nelse:\n    print("Eres menor de edad")',
+                quiz: [
+                    {
+                        question: '¿Qué hace que Python sea uno de los lenguajes más populares?',
+                        options: [
+                            { text: 'Su sintaxis sencilla y facilidad de aprendizaje', correct: true },
+                            { text: 'Solo sirve para videojuegos', correct: false },
+                            { text: 'Es difícil de leer', correct: false },
+                            { text: 'Solo funciona en Windows', correct: false }
+                        ]
+                    }
+                ]
+            },
+            'java': {
+                key: 'java',
+                name: 'Java',
+                image: 'https://cdn-icons-png.flaticon.com/512/919/919854.png',
+                concept: 'Java es un lenguaje muy usado en aplicaciones empresariales, móviles (Android) y sistemas grandes. Es famoso por su lema "escribe una vez, ejecútalo en cualquier lugar".',
+                features: [
+                    'Lenguaje orientado a objetos.',
+                    'Multiplataforma gracias a la Máquina Virtual de Java (JVM).',
+                    'Muy estable y seguro.',
+                    'Gran cantidad de bibliotecas y frameworks.',
+                    'Usado en Android, bancos, sistemas escolares y más.'
+                ],
+                example: 'public class HolaMundo {\n  public static void main(String[] args) {\n    System.out.println("Hola mundo");\n  }\n}\n\n\n// Ejemplo con condición:\n\nint edad = 20;\nif (edad >= 18) {\n    System.out.println("Eres mayor de edad");\n} else {\n    System.out.println("Eres menor de edad");\n}',
+                quiz: [
+                    {
+                        question: '¿Qué significa el lema de Java "escribe una vez, ejecútalo en cualquier lugar"?',
+                        options: [
+                            { text: 'Que el mismo programa puede funcionar en diferentes sistemas operativos', correct: true },
+                            { text: 'Que solo sirve en Android', correct: false },
+                            { text: 'Que no necesita compilarse', correct: false },
+                            { text: 'Que no usa memoria', correct: false }
+                        ]
+                    }
+                ]
+            },
+            'javascript': {
+                key: 'javascript',
+                name: 'JavaScript',
+                image: 'https://cdn-icons-png.flaticon.com/512/919/919828.png',
+                concept: 'JavaScript es el lenguaje que da vida a las páginas web. Permite crear efectos, animaciones y hacer que los sitios sean interactivos. También se usa en servidores con Node.js.',
+                features: [
+                    'Se ejecuta directamente en el navegador.',
+                    'Dinámico y flexible.',
+                    'Manipula elementos HTML y CSS.',
+                    'Soporta programación orientada a objetos y funciones.',
+                    'Puede ejecutarse también en el servidor (Node.js).'
+                ],
+                example: 'alert("Hola mundo");\n\nlet nombre = "Adriana";\nconsole.log(`Hola ${nombre}`);\n\nfor (let i = 0; i < 5; i++) {\n  console.log(i);\n}\n\n\n// Ejemplo con HTML:\n\n<button onclick="alert(\'¡Hola!\')">Haz clic</button>',
+                quiz: [
+                    {
+                        question: '¿Qué función principal cumple JavaScript en una página web?',
+                        options: [
+                            { text: 'Añadir interactividad y dinamismo', correct: true },
+                            { text: 'Dar color al texto', correct: false },
+                            { text: 'Crear bases de datos', correct: false },
+                            { text: 'Traducir lenguajes', correct: false }
+                        ]
+                    }
+                ]
+            },
+            'php': {
+                key: 'php',
+                name: 'PHP',
+                image: 'https://cdn-icons-png.flaticon.com/512/919/919830.png',
+                concept: 'PHP es un lenguaje que se usa principalmente en el desarrollo web del lado del servidor. Permite crear páginas dinámicas y conectarlas con bases de datos como MySQL.',
+                features: [
+                    'Se ejecuta en el servidor (no en el navegador).',
+                    'Muy usado en sitios como WordPress o Wikipedia.',
+                    'Fácil de combinar con HTML.',
+                    'Ideal para formularios y sistemas de login.',
+                    'Multiplataforma y gratuito.'
+                ],
+                example: '<?php\necho "Hola mundo";\n\n$nombre = "Astrid";\necho "Hola $nombre";\n?>\n\n\n// Ejemplo con condición:\n\n<?php\n$edad = 19;\nif ($edad >= 18) {\n  echo "Eres mayor de edad";\n} else {\n  echo "Eres menor de edad";\n}\n?>',
+                quiz: [
+                    {
+                        question: '¿Qué tipo de lenguaje es PHP?',
+                        options: [
+                            { text: 'Lenguaje de estilo', correct: false },
+                            { text: 'Lenguaje de servidor', correct: true },
+                            { text: 'Lenguaje de hardware', correct: false },
+                            { text: 'Lenguaje de base de datos', correct: false }
+                        ]
+                    }
+                ]
+            },
+            'html': {
+                key: 'html',
+                name: 'HTML',
+                image: 'https://cdn-icons-png.flaticon.com/512/919/919827.png',
+                concept: 'HTML (HyperText Markup Language) es el lenguaje que estructura el contenido de las páginas web: texto, imágenes, enlaces, etc.',
+                features: [
+                    'No es un lenguaje de programación, sino de marcado.',
+                    'Estructura el contenido (títulos, párrafos, listas, tablas).',
+                    'Usa etiquetas (< >).',
+                    'Base fundamental de cualquier sitio web.',
+                    'Trabaja junto con CSS y JavaScript.'
+                ],
+                example: '<!DOCTYPE html>\n<html lang="es">\n<head>\n  <meta charset="UTF-8">\n  <title>Mi primera página web</title>\n</head>\n<body>\n\n  <h1>Bienvenido a mi página web</h1>\n  <p>Este es un ejemplo de una página creada con HTML. Aquí puedes escribir textos, agregar imágenes, listas y enlaces.</p>\n\n  <img src="https://via.placeholder.com/150" alt="Ejemplo de imagen">\n\n  <h2>Mis lenguajes favoritos:</h2>\n  <ul>\n    <li>Python</li>\n    <li>JavaScript</li>\n    <li>HTML y CSS</li>\n  </ul>\n\n  <p>Visita <a href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank">esta página</a> para aprender más sobre HTML.</p>\n\n</body>\n</html>',
+                quiz: [
+                    {
+                        question: '¿Qué es HTML?',
+                        options: [
+                            { text: 'Un lenguaje de marcado para estructurar contenido web', correct: true },
+                            { text: 'Un lenguaje de programación', correct: false },
+                            { text: 'Un editor de texto', correct: false },
+                            { text: 'Un motor de búsqueda', correct: false }
+                        ]
+                    }
+                ]
+            },
+            'css': {
+                key: 'css',
+                name: 'CSS',
+                image: 'https://cdn-icons-png.flaticon.com/512/919/919826.png',
+                concept: 'CSS (Cascading Style Sheets) define la apariencia visual de las páginas web hechas con HTML: colores, tamaños, bordes, animaciones, etc.',
+                features: [
+                    'Controla el diseño y estilo del sitio.',
+                    'Permite animaciones y transiciones.',
+                    'Separa el contenido (HTML) del diseño.',
+                    'Compatible con todos los navegadores.',
+                    'Facilita el diseño adaptable (responsive).'
+                ],
+                example: 'body {\n  background-color: lightblue;\n  font-family: Arial;\n}\n\nh1 {\n  color: navy;\n  text-align: center;\n}\n\nbutton:hover {\n  background-color: darkblue;\n  color: white;\n}',
+                quiz: [
+                    {
+                        question: '¿Qué papel cumple el CSS en una página web?',
+                        options: [
+                            { text: 'Define el estilo y diseño visual del contenido HTML', correct: true },
+                            { text: 'Controla la lógica de la aplicación', correct: false },
+                            { text: 'Crea bases de datos', correct: false },
+                            { text: 'Edita imágenes', correct: false }
+                        ]
+                    }
+                ]
+            },
+            'c': {
+                key: 'c',
+                name: 'C',
+                image: 'https://cdn-icons-png.flaticon.com/512/919/919839.png',
+                concept: 'C es un lenguaje de programación de propósito general, considerado el "padre" de muchos otros lenguajes. Es rápido y muy usado en sistemas operativos y software de bajo nivel.',
+                features: [
+                    'Lenguaje compilado y muy eficiente.',
+                    'Sintaxis simple pero potente.',
+                    'Permite manipular memoria directamente.',
+                    'Base de lenguajes como C++, C#, Java y Python.',
+                    'Ideal para aprender cómo funciona el hardware.'
+                ],
+                example: '#include <stdio.h>\n\nint main() {\n  printf("Hola mundo\\n");\n  return 0;\n}\n\n\n// Ejemplo con condición:\n\nint x = 10;\nif (x > 5) {\n  printf("x es mayor que 5");\n}',
+                quiz: [
+                    {
+                        question: '¿Por qué es importante aprender C?',
+                        options: [
+                            { text: 'Porque es la base de muchos otros lenguajes modernos', correct: true },
+                            { text: 'Porque solo se usa en juegos', correct: false },
+                            { text: 'Porque no tiene errores', correct: false },
+                            { text: 'Porque no necesita compilarse', correct: false }
+                        ]
+                    }
+                ]
+            },
+            'cplusplus': {
+                key: 'cplusplus',
+                name: 'C++',
+                image: 'https://cdn-icons-png.flaticon.com/512/919/919841.png',
+                concept: 'C++ es una extensión del lenguaje C que agrega programación orientada a objetos. Se usa en videojuegos, sistemas operativos y software de alto rendimiento.',
+                features: [
+                    'Lenguaje rápido y poderoso.',
+                    'Soporta orientación a objetos (clases, herencia, etc.).',
+                    'Muy usado en motores de videojuegos.',
+                    'Permite manejo de memoria manual.',
+                    'Compatible con código en C.'
+                ],
+                example: '#include <iostream>\nusing namespace std;\n\nint main() {\n  cout << "Hola mundo" << endl;\n  return 0;\n}\n\n\n// Ejemplo con clase:\n\nclass Persona {\npublic:\n  string nombre;\n  void saludar() {\n    cout << "Hola, soy " << nombre << endl;\n  }\n};\n\nint main() {\n  Persona p;\n  p.nombre = "Janeth";\n  p.saludar();\n}',
+                quiz: [
+                    {
+                        question: '¿Qué añade C++ al lenguaje C?',
+                        options: [
+                            { text: 'Programación orientada a objetos (clases, herencia, etc.)', correct: true },
+                            { text: 'Diseño web', correct: false },
+                            { text: 'Animaciones 3D', correct: false },
+                            { text: 'Funciones limitadas', correct: false }
+                        ]
+                    }
+                ]
+            },
+            'csharp': {
+                key: 'csharp',
+                name: 'C#',
+                image:'https://cdn-icons-png.flaticon.com/512/6132/6132221.png',
+                concept: 'C# (se pronuncia "C sharp") es un lenguaje desarrollado por Microsoft. Se usa para crear aplicaciones de Windows, videojuegos con Unity y sitios web con .NET.',
+                features: [
+                    'Orientado a objetos.',
+                    'Sintaxis similar a C++ y Java.',
+                    'Compatible con el entorno .NET.',
+                    'Soporta programación visual y moderna.',
+                    'Muy usado en videojuegos (Unity).'
+                ],
+                example: 'using System;\n\nclass Program {\n  static void Main() {\n    Console.WriteLine("Hola mundo");\n  }\n}\n\n\n// Ejemplo con clase:\n\nclass Persona {\n  public string Nombre { get; set; }\n\n  public void Saludar() {\n    Console.WriteLine($"Hola, soy {Nombre}");\n  }\n}\n\nclass Program {\n  static void Main() {\n    Persona p = new Persona();\n    p.Nombre = "Adriana";\n    p.Saludar();\n  }\n}',
+                quiz: [
+                    {
+                        question: '¿Quién desarrolló el lenguaje C#?',
+                        options: [
+                            { text: 'Microsoft', correct: true },
+                            { text: 'Apple', correct: false },
+                            { text: 'Google', correct: false },
+                            { text: 'Linux Foundation', correct: false }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // Estado de la aplicación
+        const state = {
+            currentLang: null,
+            settings: {
+                view: 'completa' // Valor por defecto
+            },
+            searchTimeout: null,
+            quizQuestions: [],
+            currentQuestionIndex: 0,
+            userAnswers: [],
+            userName: ''
+        };
+
+        // Elementos DOM
+        const elements = {
+            welcomeScreen: document.getElementById('welcome-screen'),
+            starsCanvas: document.getElementById('stars-canvas'),
+            btnStart: document.getElementById('btn-start'),
+            elegantBg: document.getElementById('elegant-bg'),
+            languagesGrid: document.getElementById('languages-grid'),
+            searchBar: document.querySelector('.search-bar'),
+            searchButton: document.getElementById('search-button'),
+            searchStatus: document.getElementById('search-status'),
+            languageModal: document.getElementById('language-modal'),
+            settingsModal: document.getElementById('settings-modal'),
+            notesModal: document.getElementById('notes-modal'),
+            quizModal: document.getElementById('quiz-modal'),
+            modalTitle: document.getElementById('modal-title'),
+            languageInfo: document.getElementById('language-info'),
+            notesTitle: document.getElementById('notes-title'),
+            notesTextarea: document.getElementById('notes-textarea'),
+            quizBtn: document.getElementById('quiz-btn'),
+            settingsBtn: document.getElementById('settings-btn'),
+            closeModal: document.getElementById('close-modal'),
+            closeSettings: document.getElementById('close-settings'),
+            closeNotes: document.getElementById('close-notes'),
+            closeQuiz: document.getElementById('close-quiz'),
+            cancelNotes: document.getElementById('cancel-notes'),
+            saveNotes: document.getElementById('save-notes'),
+            viewConcept: document.getElementById('view-concept'),
+            viewFeatures: document.getElementById('view-features'),
+            viewExample: document.getElementById('view-example'),
+            viewComplete: document.getElementById('view-complete'),
+            quizContainer: document.getElementById('quiz-container')
+        };
+
+        // Canvas para animación de estrellas
+        const starsCtx = elements.starsCanvas.getContext('2d');
+        let starsWidth, starsHeight;
+        let particles = [];
+        const maxParticles = 30;
+
+        // Inicialización
+        function init() {
+            resizeStarsCanvas();
+            loadSettings();
+            setupEventListeners();
+            animateStars();
+            
+            // Ajustar canvas cuando cambia el tamaño de la ventana
+            window.addEventListener('resize', () => {
+                resizeStarsCanvas();
+            });
+            
+            // Inicializar la aplicación principal
+            initMainApp();
+            
+            // Inicializar chatbot
+            initChatbot();
+        }
+
+        // Inicializar la aplicación principal (se ejecuta después de cerrar la portada)
+        function initMainApp() {
+            renderLanguagesGrid();
+            
+            // Canvas para animación de agua
+            const canvas = document.getElementById('water-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let mouseX = -50;
+            let mouseY = -50;
+            let time = 0;
+
+            function resizeCanvas() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+
+            function handleMouseMove(e) {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                
+                // Efecto parallax para el fondo elegante
+                const shapes = document.querySelectorAll('.floating-shape');
+                const x = (e.clientX / window.innerWidth) * 10;
+                const y = (e.clientY / window.innerHeight) * 10;
+                
+                shapes.forEach((shape, index) => {
+                    const speed = 0.5 + (index * 0.1);
+                    shape.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+                });
+            }
+
+            function handleTouchMove(e) {
+                if (e.touches.length > 0) {
+                    mouseX = e.touches[0].clientX;
+                    mouseY = e.touches[0].clientY;
+                    e.preventDefault();
+                }
+            }
+
+            function animateWater() {
+                time += 0.02;
+                
+                ctx.clearRect(0, 0, width, height);
+                
+                // Dibujar gradiente de fondo acuático
+                const gradient = ctx.createLinearGradient(0, 0, width, height);
+                gradient.addColorStop(0, '#74b9ff');
+                gradient.addColorStop(0.5, '#0984e3');
+                gradient.addColorStop(1, '#6c5ce7');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, width, height);
+                
+                // Dibujar ondas interactivas
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+                ctx.lineWidth = 2;
+                
+                // Efecto de ondas basado en la posición del mouse
+                const waveCount = 8;
+                for (let i = 0; i < waveCount; i++) {
+                    ctx.beginPath();
+                    
+                    for (let x = 0; x < width; x += 8) {
+                        const distanceToMouse = Math.sqrt(Math.pow(x - mouseX, 2) + Math.pow(0 - mouseY, 2));
+                        const waveEffect = Math.sin(distanceToMouse * 0.008 - time * 1.5) * 25 * (1 - Math.min(distanceToMouse / 400, 1));
+                        
+                        const y = height / 2 + Math.sin(x * 0.008 + time * 2 + i) * 40 + waveEffect;
+                        
+                        if (x === 0) {
+                            ctx.moveTo(x, y);
+                        } else {
+                            ctx.lineTo(x, y);
+                        }
+                    }
+                    
+                    ctx.stroke();
+                }
+                
+                // Agregar burbujas
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+                for (let i = 0; i < 5; i++) {
+                    const bubbleX = (mouseX + Math.sin(time + i) * 100) % width;
+                    const bubbleY = (mouseY + Math.cos(time + i) * 50) % height;
+                    const bubbleSize = Math.sin(time + i) * 3 + 5;
+                    
+                    ctx.beginPath();
+                    ctx.arc(bubbleX, bubbleY, bubbleSize, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                
+                requestAnimationFrame(animateWater);
+            }
+
+            resizeCanvas();
+            document.addEventListener('mousemove', handleMouseMove);
+            document.addEventListener('touchmove', handleTouchMove, { passive: false });
+            animateWater();
+        }
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Botón de inicio
+            elements.btnStart.addEventListener('click', startApp);
+            elements.btnStart.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    startApp();
+                }
+            });
+            
+            // Búsqueda
+            elements.searchBar.addEventListener('input', handleSearch);
+            elements.searchButton.addEventListener('click', executeSearch);
+            elements.searchBar.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    executeSearch();
+                }
+            });
+            
+            // Navegación
+            elements.quizBtn.addEventListener('click', openQuiz);
+            elements.settingsBtn.addEventListener('click', openSettings);
+            
+            // Cerrar modales
+            elements.closeModal.addEventListener('click', closeModals);
+            elements.closeSettings.addEventListener('click', closeModals);
+            elements.closeNotes.addEventListener('click', closeModals);
+            elements.closeQuiz.addEventListener('click', closeModals);
+            elements.cancelNotes.addEventListener('click', closeModals);
+            
+            // Guardar notas
+            elements.saveNotes.addEventListener('click', saveNotes);
+            
+            // Configuración
+            elements.viewConcept.addEventListener('change', updateSettings);
+            elements.viewFeatures.addEventListener('change', updateSettings);
+            elements.viewExample.addEventListener('change', updateSettings);
+            elements.viewComplete.addEventListener('change', updateSettings);
+            
+            // Eventos de teclado
+            document.addEventListener('keydown', handleKeydown);
+        }
+
+        // Iniciar aplicación (ocultar portada)
+        function startApp() {
+            // Cambiar color del botón
+            elements.btnStart.style.background = 'linear-gradient(135deg, #27ae60, #2ecc71)';
+            
+            // Ocultar portada con transición
+            elements.welcomeScreen.style.opacity = '0';
+            elements.welcomeScreen.style.transform = 'scale(0.95)';
+            
+            // Después de la transición, ocultar completamente
+            setTimeout(() => {
+                elements.welcomeScreen.style.display = 'none';
+            }, 800);
+        }
+
+        // Animación de estrellas
+        function resizeStarsCanvas() {
+            starsWidth = elements.starsCanvas.width = window.innerWidth;
+            starsHeight = elements.starsCanvas.height = window.innerHeight;
+        }
+
+        function createParticle() {
+            return {
+                x: Math.random() * starsWidth,
+                y: Math.random() * starsHeight,
+                size: Math.random() * 2 + 1,
+                speedX: (Math.random() - 0.5) * 0.5,
+                speedY: (Math.random() - 0.5) * 0.5,
+                opacity: Math.random() * 0.5 + 0.5,
+                isShooting: Math.random() > 0.98, // Algunas estrellas se convierten en fugaces
+                trail: []
+            };
+        }
+
+        function animateStars() {
+            // Limpiar canvas
+            starsCtx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+            starsCtx.fillRect(0, 0, starsWidth, starsHeight);
+            
+            // Crear nuevas partículas si no hay suficientes
+            while (particles.length < maxParticles) {
+                particles.push(createParticle());
+            }
+            
+            // Actualizar y dibujar partículas
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                
+                // Actualizar posición
+                p.x += p.speedX;
+                p.y += p.speedY;
+                
+                // Si es una estrella fugaz, aumentar velocidad y crear estela
+                if (p.isShooting) {
+                    p.speedX *= 1.05;
+                    p.speedY *= 1.05;
+                    
+                    // Agregar posición actual a la estela
+                    p.trail.push({x: p.x, y: p.y});
+                    
+                    // Mantener solo los últimos 10 puntos de la estela
+                    if (p.trail.length > 10) {
+                        p.trail.shift();
+                    }
+                    
+                    // Dibujar estela
+                    for (let j = 0; j < p.trail.length; j++) {
+                        const point = p.trail[j];
+                        const opacity = j / p.trail.length;
+                        
+                        starsCtx.beginPath();
+                        starsCtx.arc(point.x, point.y, p.size * opacity, 0, Math.PI * 2);
+                        starsCtx.fillStyle = `rgba(255, 255, 255, ${opacity * 0.7})`;
+                        starsCtx.fill();
+                    }
+                }
+                
+                // Si la partícula sale de la pantalla, reiniciarla
+                if (p.x < 0 || p.x > starsWidth || p.y < 0 || p.y > starsHeight) {
+                    particles[i] = createParticle();
+                }
+                
+                // Dibujar partícula
+                starsCtx.beginPath();
+                starsCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                starsCtx.fillStyle = `rgba(255, 255, 255, ${p.opacity})`;
+                starsCtx.fill();
+            }
+            
+            requestAnimationFrame(animateStars);
+        }
+
+        // Renderizar grid de lenguajes
+        function renderLanguagesGrid(filteredLangs = null) {
+            const langsToRender = filteredLangs || Object.values(LANGS);
+            elements.languagesGrid.innerHTML = '';
+            
+            // Crear tarjetas para cada lenguaje
+            langsToRender.forEach(lang => {
+                const card = document.createElement('div');
+                card.className = 'language-card';
+                card.setAttribute('data-key', lang.key);
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('aria-label', `Abrir información sobre ${lang.name}`);
+                
+                card.innerHTML = `
+                    <div class="card-tooltip">${lang.name}</div>
+                    <div class="image-container">
+                        <img src="${lang.image}" alt="${lang.name}" onerror="this.style.display='none'; this.parentNode.innerHTML='<i class=\\'fas fa-code\\'></i>'">
+                    </div>
+                    <h3>${lang.name}</h3>
+                `;
+                
+                card.addEventListener('click', () => {
+                    // Aplicar efecto de flip antes de abrir el modal
+                    card.classList.add('flipping');
+                    setTimeout(() => {
+                        card.classList.remove('flipping');
+                        openLanguageModal(lang.key);
+                    }, 500);
+                });
+                
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        card.classList.add('flipping');
+                        setTimeout(() => {
+                            card.classList.remove('flipping');
+                            openLanguageModal(lang.key);
+                        }, 500);
+                    }
+                });
+                
+                elements.languagesGrid.appendChild(card);
+            });
+            
+            // Agregar tarjeta para notas
+            const addNotesCard = document.createElement('div');
+            addNotesCard.className = 'language-card add-notes-card';
+            addNotesCard.setAttribute('role', 'button');
+            addNotesCard.setAttribute('tabindex', '0');
+            addNotesCard.setAttribute('aria-label', 'Agregar notas');
+            addNotesCard.innerHTML = `
+                <div class="card-tooltip">Agregar Notas</div>
+                <div class="image-container">
+                    <i class="fas fa-plus"></i>
+                </div>
+                <h3>Agregar Notas</h3>
+            `;
+            
+            addNotesCard.addEventListener('click', openNotesModal);
+            addNotesCard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openNotesModal();
+                }
+            });
+            
+            elements.languagesGrid.appendChild(addNotesCard);
+        }
+
+        // Manejar búsqueda
+        function handleSearch(e) {
+            clearTimeout(state.searchTimeout);
+            
+            // Mostrar mensaje de "escribiendo..."
+            elements.searchStatus.textContent = 'Escribiendo...';
+            
+            state.searchTimeout = setTimeout(() => {
+                elements.searchStatus.textContent = 'Presiona la flecha o Enter para buscar';
+            }, 500);
+        }
+
+        // Ejecutar búsqueda
+        function executeSearch() {
+            const query = elements.searchBar.value.toLowerCase().trim();
+            elements.searchStatus.textContent = '';
+            
+            if (!query) {
+                renderLanguagesGrid();
+                return;
+            }
+            
+            // Parser simple para consultas semánticas
+            const tipoKeywords = {
+                'concepto': ['concepto', 'definición', 'qué es', 'que es', 'definicion'],
+                'caracteristicas': ['características', 'caracteristica', 'caracts', 'features', 'rasgos'],
+                'ejemplo': ['ejemplo', 'ejemplos', 'código', 'codigo', 'code']
+            };
+            
+            let tipo = null;
+            let lenguaje = null;
+            
+            // Buscar tipo en la consulta
+            for (const [key, keywords] of Object.entries(tipoKeywords)) {
+                for (const keyword of keywords) {
+                    if (query.includes(keyword)) {
+                        tipo = key;
+                        break;
+                    }
+                }
+                if (tipo) break;
+            }
+            
+            // Buscar lenguaje en la consulta
+            for (const langKey in LANGS) {
+                const lang = LANGS[langKey];
+                if (query.includes(lang.name.toLowerCase()) || query.includes(lang.key)) {
+                    lenguaje = lang.key;
+                    break;
+                }
+            }
+            
+            // Si no se encontró lenguaje, buscar coincidencias parciales
+            if (!lenguaje) {
+                const matchingLangs = Object.values(LANGS).filter(lang => 
+                    lang.name.toLowerCase().includes(query) || 
+                    lang.concept.toLowerCase().includes(query) ||
+                    lang.features.some(f => f.toLowerCase().includes(query)) ||
+                    lang.example.toLowerCase().includes(query)
+                );
+                
+                if (matchingLangs.length > 0) {
+                    renderLanguagesGrid(matchingLangs);
+                    return;
+                }
+            }
+            
+            // Si tenemos lenguaje y tipo, abrir modal con esa sección
+            if (lenguaje && tipo) {
+                openLanguageModal(lenguaje, tipo);
+                elements.searchBar.value = '';
+            } 
+            // Si solo tenemos lenguaje, abrir modal con vista por defecto
+            else if (lenguaje) {
+                openLanguageModal(lenguaje);
+                elements.searchBar.value = '';
+            } 
+            // Si no encontramos nada, mostrar mensaje
+            else {
+                elements.languagesGrid.innerHTML = '<div class="no-results">No se encontraron resultados para "' + query + '"</div>';
+            }
+        }
+
+        // Abrir modal de lenguaje
+        function openLanguageModal(langKey, section = null) {
+            const lang = LANGS[langKey];
+            if (!lang) return;
+            
+            state.currentLang = langKey;
+            
+            // Quitar clase active de todas las tarjetas
+            document.querySelectorAll('.language-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // Agregar clase active a la tarjeta actual
+            const currentCard = document.querySelector(`.language-card[data-key="${langKey}"]`);
+            if (currentCard) {
+                currentCard.classList.add('active');
+            }
+            
+            // Determinar qué sección mostrar
+            const viewToShow = section || state.settings.view;
+            
+            // Actualizar título
+            elements.modalTitle.innerHTML = `<i class="fas fa-code"></i>${lang.name}`;
+            
+            // Construir contenido del modal
+            let content = `
+                <div class="language-header">
+                    <div class="image-container">
+                        <img src="${lang.image}" alt="${lang.name}" onerror="this.style.display='none'; this.parentNode.innerHTML='<i class=\\'fas fa-code\\'></i>'">
+                    </div>
+                    <div>
+                        <h2>${lang.name}</h2>
+                        <p>Haz clic en "Editar" para agregar tus notas personales</p>
+                    </div>
+                </div>
+            `;
+            
+            // Si es vista completa, mostrar todas las secciones
+            if (viewToShow === 'completa') {
+                content += `
+                    <div class="info-section">
+                        <h3><i class="fas fa-book"></i>Concepto</h3>
+                        <p>${lang.concept}</p>
+                    </div>
+                    <div class="info-section">
+                        <h3><i class="fas fa-star"></i>Características</h3>
+                        <ul class="features-list">
+                            ${lang.features.map(feature => `<li>${feature}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="info-section">
+                        <h3><i class="fas fa-code"></i>Ejemplo</h3>
+                        <div class="code-block">
+                            <button class="copy-btn" onclick="copyCode()">Copiar</button>
+                            <pre><code>${lang.example}</code></pre>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Mostrar solo la sección seleccionada
+                const conceptClass = viewToShow === 'concepto' ? '' : 'hidden';
+                const featuresClass = viewToShow === 'caracteristicas' ? '' : 'hidden';
+                const exampleClass = viewToShow === 'ejemplo' ? '' : 'hidden';
+                
+                content += `
+                    <div class="info-section ${conceptClass}" id="concept-section">
+                        <h3><i class="fas fa-book"></i>Concepto</h3>
+                        <p>${lang.concept}</p>
+                    </div>
+                    <div class="info-section ${featuresClass}" id="features-section">
+                        <h3><i class="fas fa-star"></i>Características</h3>
+                        <ul class="features-list">
+                            ${lang.features.map(feature => `<li>${feature}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="info-section ${exampleClass}" id="example-section">
+                        <h3><i class="fas fa-code"></i>Ejemplo</h3>
+                        <div class="code-block">
+                            <button class="copy-btn" onclick="copyCode()">Copiar</button>
+                            <pre><code>${lang.example}</code></pre>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Sección de notas
+            const notes = getNotes(langKey);
+            content += `
+                <div class="notes-section">
+                    <h3>
+                        <span><i class="fas fa-sticky-note"></i>Notas</span>
+                        <button class="edit-notes-btn" onclick="openNotesModal('${langKey}')">Editar</button>
+                    </h3>
+                    <p>${notes || 'No hay notas guardadas para este lenguaje.'}</p>
+                </div>
+            `;
+            
+            elements.languageInfo.innerHTML = content;
+            elements.languageModal.classList.add('active');
+        }
+
+        // Abrir modal de notas
+        function openNotesModal(langKey = null) {
+            const lang = langKey ? LANGS[langKey] : null;
+            
+            if (lang) {
+                elements.notesTitle.innerHTML = `<i class="fas fa-sticky-note"></i>Notas para ${lang.name}`;
+                elements.notesTextarea.value = getNotes(langKey) || '';
+                state.currentLang = langKey;
+            } else {
+                elements.notesTitle.innerHTML = '<i class="fas fa-sticky-note"></i>Notas Generales';
+                elements.notesTextarea.value = getNotes('general') || '';
+                state.currentLang = 'general';
+            }
+            
+            elements.notesModal.classList.add('active');
+        }
+
+        // Abrir modal de quiz
+        function openQuiz() {
+            // Crear un quiz general con preguntas de todos los lenguajes (1 por cada lenguaje)
+            let allQuestions = [];
+            
+            // Recopilar una pregunta de cada lenguaje
+            Object.values(LANGS).forEach(lang => {
+                if (lang.quiz && lang.quiz.length > 0) {
+                    allQuestions.push(lang.quiz[0]); // Tomar solo la primera pregunta de cada lenguaje
+                }
+            });
+            
+            // Mezclar las preguntas aleatoriamente
+            allQuestions = shuffleArray(allQuestions);
+            
+            // Iniciar el quiz general
+            startGeneralQuiz(allQuestions);
+        }
+
+        // Función para mezclar un array (algoritmo de Fisher-Yates)
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        // Iniciar quiz general
+        function startGeneralQuiz(questions) {
+            state.quizQuestions = questions;
+            state.currentQuestionIndex = 0;
+            state.userAnswers = [];
+            
+            // Mostrar pantalla de ingreso de nombre si no se ha ingresado
+            if (!state.userName) {
+                showNameInputScreen();
+            } else {
+                showGeneralQuizQuestion();
+            }
+            
+            elements.quizModal.classList.add('active');
+        }
+
+        // Mostrar pantalla de ingreso de nombre
+        function showNameInputScreen() {
+            let nameInputContent = `
+                <div class="quiz-header">
+                    <h2><i class="fas fa-user"></i>Ingresa tu nombre</h2>
+                </div>
+                <div class="quiz-question">
+                    <p>Para personalizar tu experiencia en el quiz, por favor ingresa tu nombre:</p>
+                    <input type="text" class="user-name-input" id="user-name-input" placeholder="Escribe tu nombre aquí" maxlength="20">
+                </div>
+                <div class="quiz-navigation">
+                    <button class="btn btn-primary" id="start-quiz-with-name">Comenzar Quiz</button>
+                </div>
+            `;
+            
+            elements.quizContainer.innerHTML = nameInputContent;
+            
+            // Agregar event listener al botón
+            document.getElementById('start-quiz-with-name').addEventListener('click', () => {
+                const userNameInput = document.getElementById('user-name-input');
+                const name = userNameInput.value.trim();
+                
+                if (name) {
+                    state.userName = name;
+                    showGeneralQuizQuestion();
+                } else {
+                    alert('Por favor ingresa tu nombre para continuar');
+                }
+            });
+            
+            // Permitir presionar Enter para enviar
+            document.getElementById('user-name-input').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    document.getElementById('start-quiz-with-name').click();
+                }
+            });
+        }
+
+        // Mostrar pregunta actual del quiz general
+        function showGeneralQuizQuestion() {
+            const question = state.quizQuestions[state.currentQuestionIndex];
+            
+            let quizContent = `
+                <div class="quiz-header">
+                    <h2><i class="fas fa-brain"></i>Quiz General de Lenguajes</h2>
+                    <p>Pregunta ${state.currentQuestionIndex + 1} de ${state.quizQuestions.length}</p>
+                </div>
+                <div class="quiz-question">
+                    <h3>${question.question}</h3>
+                    <div class="quiz-options">
+            `;
+            
+            // Agregar opciones de respuesta
+            question.options.forEach((option, index) => {
+                quizContent += `
+                    <div class="quiz-option" data-index="${index}">
+                        <span>${String.fromCharCode(65 + index)})</span>
+                        <span>${option.text}</span>
+                    </div>
+                `;
+            });
+            
+            quizContent += `
+                    </div>
+                    <div id="personalized-feedback"></div>
+                    <div id="face-animation"></div>
+                    <div class="quiz-feedback" id="quiz-feedback"></div>
+                </div>
+                <div class="quiz-navigation">
+                    <button class="btn btn-secondary" id="prev-question" ${state.currentQuestionIndex === 0 ? 'disabled' : ''}>Anterior</button>
+                    <button class="btn btn-quiz" id="next-question" style="display: none;">Siguiente</button>
+                    <button class="btn btn-primary" id="check-answer">Verificar Respuesta</button>
+                </div>
+            `;
+            
+            elements.quizContainer.innerHTML = quizContent;
+            
+            // Agregar event listeners
+            document.getElementById('prev-question').addEventListener('click', prevGeneralQuestion);
+            document.getElementById('next-question').addEventListener('click', nextGeneralQuestion);
+            document.getElementById('check-answer').addEventListener('click', checkGeneralAnswer);
+            
+            // Agregar event listeners a las opciones
+            elements.quizContainer.querySelectorAll('.quiz-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    // Quitar selección anterior
+                    elements.quizContainer.querySelectorAll('.quiz-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Seleccionar nueva opción
+                    option.classList.add('selected');
+                });
+            });
+        }
+
+        // Función para verificar respuesta en el quiz general
+        function checkGeneralAnswer() {
+            const selectedOption = elements.quizContainer.querySelector('.quiz-option.selected');
+            if (!selectedOption) {
+                alert('Por favor selecciona una respuesta');
+                return;
+            }
+            
+            const selectedIndex = parseInt(selectedOption.getAttribute('data-index'));
+            const question = state.quizQuestions[state.currentQuestionIndex];
+            const isCorrect = question.options[selectedIndex].correct;
+            
+            // Guardar respuesta del usuario
+            state.userAnswers[state.currentQuestionIndex] = {
+                selectedIndex: selectedIndex,
+                isCorrect: isCorrect
+            };
+            
+            // Mostrar retroalimentación personalizada
+            const personalizedFeedback = document.getElementById('personalized-feedback');
+            if (isCorrect) {
+                personalizedFeedback.innerHTML = `<div class="personalized-feedback correct">¡Felicidades ${state.userName}! ¡Eso es correcto! 🎉</div>`;
+            } else {
+                personalizedFeedback.innerHTML = `<div class="personalized-feedback incorrect">¡Opss ${state.userName}! Esa estuvo fallida, tendrás que mejorar 😅</div>`;
+            }
+            
+            // Mostrar animación de carita
+            const faceAnimation = document.getElementById('face-animation');
+            if (isCorrect) {
+                faceAnimation.innerHTML = '<div class="face-animation">😊</div>';
+            } else {
+                faceAnimation.innerHTML = '<div class="face-animation">😞</div>';
+            }
+            
+            // Mostrar retroalimentación
+            const feedback = document.getElementById('quiz-feedback');
+            if (isCorrect) {
+                feedback.textContent = '¡Correcto! ✅';
+                feedback.className = 'quiz-feedback correct';
+            } else {
+                feedback.textContent = 'Incorrecto ❌. La respuesta correcta es: ' + 
+                    question.options.find(opt => opt.correct).text;
+                feedback.className = 'quiz-feedback incorrect';
+            }
+            
+            // Mostrar/ocultar botones
+            document.getElementById('check-answer').style.display = 'none';
+            document.getElementById('next-question').style.display = 'block';
+            
+            // Resaltar opciones correctas/incorrectas
+            elements.quizContainer.querySelectorAll('.quiz-option').forEach((option, index) => {
+                if (question.options[index].correct) {
+                    option.classList.add('correct');
+                } else if (index === selectedIndex) {
+                    option.classList.add('incorrect');
+                }
+            });
+        }
+
+        // Función para ir a la siguiente pregunta en el quiz general
+        function nextGeneralQuestion() {
+            state.currentQuestionIndex++;
+            
+            if (state.currentQuestionIndex < state.quizQuestions.length) {
+                showGeneralQuizQuestion();
+            } else {
+                showGeneralQuizResults();
+            }
+        }
+
+        // Función para ir a la pregunta anterior en el quiz general
+        function prevGeneralQuestion() {
+            if (state.currentQuestionIndex > 0) {
+                state.currentQuestionIndex--;
+                showGeneralQuizQuestion();
+            }
+        }
+
+        // Mostrar resultados del quiz general
+        function showGeneralQuizResults() {
+            const correctAnswers = state.userAnswers.filter(answer => answer.isCorrect).length;
+            const totalQuestions = state.quizQuestions.length;
+            const percentage = Math.round((correctAnswers / totalQuestions) * 100);
+            
+            let resultsContent = `
+                <div class="quiz-header">
+                    <h2><i class="fas fa-trophy"></i>Resultados del Quiz</h2>
+                </div>
+                <div class="quiz-question">
+                    <h3>¡${state.userName}, has completado el quiz!</h3>
+                    <p>Respuestas correctas: ${correctAnswers} de ${totalQuestions}</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: ${percentage}%; background-color: ${percentage >= 70 ? '#2ecc71' : percentage >= 50 ? '#f39c12' : '#e74c3c'}"></div>
+                    </div>
+                    <p>Puntuación: ${percentage}%</p>
+                    <div class="face-animation">${percentage >= 70 ? '🎉' : percentage >= 50 ? '😊' : '😔'}</div>
+                </div>
+                <div class="quiz-navigation">
+                    <button class="btn btn-secondary" id="review-quiz">Revisar Respuestas</button>
+                    <button class="btn btn-quiz" id="restart-quiz">Intentar de Nuevo</button>
+                    <button class="btn btn-primary" id="new-quiz">Nuevo Quiz</button>
+                </div>
+            `;
+            
+            elements.quizContainer.innerHTML = resultsContent;
+            
+            // Agregar event listeners
+            document.getElementById('review-quiz').addEventListener('click', reviewGeneralQuiz);
+            document.getElementById('restart-quiz').addEventListener('click', () => startGeneralQuiz(state.quizQuestions));
+            document.getElementById('new-quiz').addEventListener('click', openQuiz);
+        }
+
+        // Revisar respuestas del quiz general
+        function reviewGeneralQuiz() {
+            let reviewContent = `
+                <div class="quiz-header">
+                    <h2><i class="fas fa-list-alt"></i>Revisión de Respuestas</h2>
+                </div>
+            `;
+            
+            // Mostrar cada pregunta con la respuesta del usuario y la correcta
+            state.quizQuestions.forEach((question, index) => {
+                const userAnswer = state.userAnswers[index];
+                const userOption = userAnswer ? question.options[userAnswer.selectedIndex] : null;
+                const correctOption = question.options.find(opt => opt.correct);
+                
+                reviewContent += `
+                    <div class="quiz-question">
+                        <h3>Pregunta ${index + 1}: ${question.question}</h3>
+                        <div class="quiz-options">
+                `;
+                
+                question.options.forEach((option, optIndex) => {
+                    let optionClass = '';
+                    if (option.correct) {
+                        optionClass = 'correct';
+                    } else if (userAnswer && optIndex === userAnswer.selectedIndex && !option.correct) {
+                        optionClass = 'incorrect';
+                    }
+                    
+                    reviewContent += `
+                        <div class="quiz-option ${optionClass}">
+                            <span>${String.fromCharCode(65 + optIndex)})</span>
+                            <span>${option.text}</span>
+                            ${option.correct ? ' ✅' : ''}
+                            ${userAnswer && optIndex === userAnswer.selectedIndex && !option.correct ? ' ❌' : ''}
+                        </div>
+                    `;
+                });
+                
+                reviewContent += `
+                        </div>
+                        <div class="quiz-feedback ${userAnswer && userAnswer.isCorrect ? 'correct' : 'incorrect'}">
+                            ${userAnswer && userAnswer.isCorrect ? 
+                                '¡Correcto! ✅' : 
+                                `Tu respuesta: ${userOption ? userOption.text : 'No respondida'}. Correcta: ${correctOption.text}`}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            reviewContent += `
+                <div class="quiz-navigation">
+                    <button class="btn btn-primary" id="back-to-results">Volver a Resultados</button>
+                    <button class="btn btn-quiz" id="restart-from-review">Intentar de Nuevo</button>
+                </div>
+            `;
+            
+            elements.quizContainer.innerHTML = reviewContent;
+            
+            // Agregar event listeners
+            document.getElementById('back-to-results').addEventListener('click', showGeneralQuizResults);
+            document.getElementById('restart-from-review').addEventListener('click', () => startGeneralQuiz(state.quizQuestions));
+        }
+
+        // Guardar notas
+        function saveNotes() {
+            if (!state.currentLang) return;
+            
+            const notes = elements.notesTextarea.value.trim();
+            
+            if (notes) {
+                localStorage.setItem(`notes_${state.currentLang}`, notes);
+            } else {
+                localStorage.removeItem(`notes_${state.currentLang}`);
+            }
+            
+            closeModals();
+            
+            // Si estamos en un lenguaje específico, actualizar la vista
+            if (state.currentLang !== 'general' && elements.languageModal.classList.contains('active')) {
+                openLanguageModal(state.currentLang);
+            }
+        }
+
+        // Obtener notas
+        function getNotes(langKey) {
+            return localStorage.getItem(`notes_${langKey}`);
+        }
+
+        // Abrir configuración
+        function openSettings() {
+            // Establecer el radio button según la configuración actual
+            switch(state.settings.view) {
+                case 'concepto':
+                    elements.viewConcept.checked = true;
+                    break;
+                case 'caracteristicas':
+                    elements.viewFeatures.checked = true;
+                    break;
+                case 'ejemplo':
+                    elements.viewExample.checked = true;
+                    break;
+                case 'completa':
+                    elements.viewComplete.checked = true;
+                    break;
+            }
+            
+            elements.settingsModal.classList.add('active');
+        }
+
+        // Actualizar configuración
+        function updateSettings() {
+            const selectedView = document.querySelector('input[name="default-view"]:checked');
+            if (selectedView) {
+                state.settings.view = selectedView.value;
+                localStorage.setItem('settings_view', state.settings.view);
+            }
+        }
+
+        // Cargar configuración
+        function loadSettings() {
+            const savedView = localStorage.getItem('settings_view');
+            if (savedView) {
+                state.settings.view = savedView;
+            }
+        }
+
+        // Cerrar modales
+        function closeModals() {
+            elements.languageModal.classList.remove('active');
+            elements.settingsModal.classList.remove('active');
+            elements.notesModal.classList.remove('active');
+            elements.quizModal.classList.remove('active');
+            
+            // Quitar clase active de todas las tarjetas
+            document.querySelectorAll('.language-card').forEach(card => {
+                card.classList.remove('active');
+            });
+        }
+
+        // Manejar teclado
+        function handleKeydown(e) {
+            if (e.key === 'Escape') {
+                closeModals();
+            }
+        }
+
+        // Copiar código al portapapeles
+        function copyCode() {
+            const codeBlock = document.querySelector('.code-block pre code');
+            if (codeBlock) {
+                const textArea = document.createElement('textarea');
+                textArea.value = codeBlock.textContent;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                // Mostrar feedback
+                const copyBtn = document.querySelector('.copy-btn');
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = '¡Copiado!';
+                setTimeout(() => {
+                    copyBtn.textContent = originalText;
+                }, 2000);
+            }
+        }
+
+        // Inicializar chatbot
+        function initChatbot() {
+            const chatbotContainer = document.getElementById('chatbot-container');
+            const chatbotButton = document.getElementById('chatbot-button');
+            const chatbotWindow = document.getElementById('chatbot-window');
+            const minimizeButton = document.getElementById('minimize-chatbot');
+            const chatbotMessages = document.getElementById('chatbot-messages');
+            const chatbotInput = document.getElementById('chatbot-input');
+            const chatbotSend = document.getElementById('chatbot-send');
+            
+            let isChatOpen = false;
+            
+            // Abrir/cerrar chatbot
+            chatbotButton.addEventListener('click', toggleChat);
+            minimizeButton.addEventListener('click', toggleChat);
+            
+            // Enviar mensaje al presionar Enter
+            chatbotInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            // Enviar mensaje al hacer clic en el botón
+            chatbotSend.addEventListener('click', sendMessage);
+            
+            function toggleChat() {
+                isChatOpen = !isChatOpen;
+                if (isChatOpen) {
+                    chatbotWindow.classList.add('active');
+                    chatbotInput.focus();
+                } else {
+                    chatbotWindow.classList.remove('active');
+                }
+            }
+            
+            function sendMessage() {
+                const message = chatbotInput.value.trim();
+                if (message === '') return;
+                
+                // Agregar mensaje del usuario
+                addMessage(message, 'user');
+                chatbotInput.value = '';
+                
+                // Simular respuesta después de un breve retraso
+                setTimeout(() => {
+                    showTypingIndicator();
+                    setTimeout(() => {
+                        removeTypingIndicator();
+                        const response = generateResponse(message);
+                        addMessage(response, 'bot');
+                    }, 1500);
+                }, 500);
+            }
+            
+            function addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${sender}-message`;
+                
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'message-content';
+                contentDiv.textContent = text;
+                
+                messageDiv.appendChild(contentDiv);
+                chatbotMessages.appendChild(messageDiv);
+                
+                // Scroll al final
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+            
+            function showTypingIndicator() {
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'message bot-message';
+                typingDiv.id = 'typing-indicator';
+                
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'typing-indicator';
+                
+                for (let i = 0; i < 3; i++) {
+                    const dot = document.createElement('div');
+                    dot.className = 'typing-dot';
+                    contentDiv.appendChild(dot);
+                }
+                
+                typingDiv.appendChild(contentDiv);
+                chatbotMessages.appendChild(typingDiv);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+            
+            function removeTypingIndicator() {
+                const typingIndicator = document.getElementById('typing-indicator');
+                if (typingIndicator) {
+                    typingIndicator.remove();
+                }
+            }
+            
+            // Generador de respuestas simuladas (se puede conectar a una API real aquí)
+            function generateResponse(userMessage) {
+                const message = userMessage.toLowerCase();
+                
+                // Respuestas predefinidas para diferentes lenguajes y temas
+                if (message.includes('hola') || message.includes('hi') || message.includes('hey')) {
+                    return '¡Hola! Soy tu asistente especializado en lenguajes de programación. ¿En qué lenguaje te puedo ayudar hoy?';
+                }
+                
+                if (message.includes('swift')) {
+                    return 'Swift es un lenguaje de programación creado por Apple para desarrollar aplicaciones en iOS, macOS, watchOS y tvOS. Es moderno, seguro y rápido. ¿Te gustaría saber más sobre sus características o ver un ejemplo?';
+                }
+                
+                if (message.includes('ruby')) {
+                    return 'Ruby es un lenguaje dinámico y de código abierto centrado en la simplicidad y la productividad. Es conocido por el framework Ruby on Rails para desarrollo web. Su sintaxis es elegante y natural de leer.';
+                }
+                
+                if (message.includes('python')) {
+                    return 'Python es un lenguaje versátil y fácil de aprender, muy popular en ciencia de datos, IA, desarrollo web y automatización. Su filosofía enfatiza la legibilidad del código.';
+                }
+                
+                if (message.includes('java')) {
+                    return 'Java es un lenguaje orientado a objetos, robusto y multiplataforma gracias a la JVM (Máquina Virtual de Java). Se usa ampliamente en aplicaciones empresariales y desarrollo Android.';
+                }
+                
+                if (message.includes('javascript')) {
+                    return 'JavaScript es el lenguaje de la web, ejecutado en navegadores para hacer páginas interactivas. También se usa en el servidor con Node.js. Es fundamental para el desarrollo web frontend y backend.';
+                }
+                
+                if (message.includes('php')) {
+                    return 'PHP es un lenguaje de scripting del lado del servidor, diseñado principalmente para desarrollo web. Es la base de sistemas como WordPress y Wikipedia.';
+                }
+                
+                if (message.includes('html')) {
+                    return 'HTML (HyperText Markup Language) no es un lenguaje de programación, sino de marcado. Define la estructura y el contenido de las páginas web usando etiquetas.';
+                }
+                
+                if (message.includes('css')) {
+                    return 'CSS (Cascading Style Sheets) describe cómo deben mostrarse los elementos HTML en pantalla. Controla el diseño, colores, fuentes y responsive design.';
+                }
+                
+                if (message.includes(' c ') || message.includes('c ')) {
+                    return 'C es un lenguaje de programación de propósito general que influyó en muchos lenguajes modernos. Es poderoso y eficiente, usado en sistemas operativos y software de bajo nivel.';
+                }
+                
+                if (message.includes('c++')) {
+                    return 'C++ es una extensión de C que añade programación orientada a objetos. Es muy utilizado en desarrollo de videojuegos, sistemas embebidos y aplicaciones de alto rendimiento.';
+                }
+                
+                if (message.includes('c#')) {
+                    return 'C# (C Sharp) es un lenguaje moderno desarrollado por Microsoft, parte del ecosistema .NET. Se usa para aplicaciones Windows, desarrollo web con ASP.NET y juegos con Unity.';
+                }
+                
+                if (message.includes('gracias') || message.includes('thanks')) {
+                    return '¡De nada! Estoy aquí para ayudarte con cualquier duda sobre lenguajes de programación. ¿Hay algo más en lo que te pueda asistir?';
+                }
+                
+                // Respuesta por defecto
+                return 'Interesante pregunta sobre programación. Actualmente estoy especializado en Swift, Ruby, Python, Java, JavaScript, PHP, HTML, CSS, C, C++ y C#. ¿Te gustaría información sobre alguno de estos lenguajes?';
+            }
+        }
+
+        // Inicializar la aplicación cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
